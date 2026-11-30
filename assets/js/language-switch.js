@@ -12,29 +12,21 @@
     try { return JSON.parse(root.getAttribute('data-lsfe-config') || '{}'); } catch (e) { return {}; }
   }
 
-  // Keep every switch on the page in sync (e.g. desktop header + mobile menu)
-  function sync() {
-    var btns = document.querySelectorAll('.lsfe [data-lsfe-code]');
-    for (var i = 0; i < btns.length; i++) {
-      var on = btns[i].getAttribute('data-lsfe-code') === core.current;
-      btns[i].classList.toggle('is-active', on);
-      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-    }
-  }
-
   function switchTo(cfg, code) {
     var prev = core.current;
     if (prev === code) return;
     core.apply(cfg, code);
     if (cfg.remember) core.storage(code);
-    if (cfg.param && cfg.updateUrl && window.history && history.replaceState) {
+    // Also rewrite an existing ?lang=, or a reload would bring the old language back
+    if (cfg.param && window.history && history.replaceState) {
       try {
         var u = new URL(window.location.href);
-        u.searchParams.set(cfg.param, code);
-        history.replaceState(history.state, '', u.toString());
+        if (cfg.updateUrl || u.searchParams.has(cfg.param)) {
+          u.searchParams.set(cfg.param, code);
+          history.replaceState(history.state, '', u.toString());
+        }
       } catch (e) {}
     }
-    sync();
     var ev;
     try { ev = new CustomEvent('lsfe:change', { detail: { lang: code, previous: prev } }); }
     catch (e) { ev = document.createEvent('CustomEvent'); ev.initCustomEvent('lsfe:change', false, false, { lang: code, previous: prev }); }
@@ -54,7 +46,7 @@
       e.preventDefault();
       switchTo(cfg, btn.getAttribute('data-lsfe-code'));
     });
-    sync();
+    core.sync(); // switches rendered after the inline boot ran
   }
 
   function initAll() {
@@ -70,7 +62,7 @@
     if (window.elementorFrontend && elementorFrontend.hooks) {
       elementorFrontend.hooks.addAction('frontend/element_ready/lsfe-language-switch.default', function ($scope) {
         var el = $scope && $scope[0] ? $scope[0].querySelector('.lsfe') : null;
-        if (el) { el.removeAttribute('data-lsfe-ready'); init(el); }
+        if (el) init(el);
       });
     }
   }

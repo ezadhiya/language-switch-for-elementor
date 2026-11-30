@@ -81,7 +81,7 @@ Tag each language-specific section or element in **Advanced → CSS Classes**:
 | English | `lang-en` |
 | Chinese | `lang-zh` |
 
-Content without a language class is shown in every language. Class names and languages can be changed in the widget's **Content → Languages** settings.
+Content without a language class is shown in every language. Place at least one switch in the header: the language is applied where the widget sits, so a switch placed only lower on the page (footer, popup, off-canvas menu) can't prevent a flash of the other language on load. Class names and languages can be changed in the widget's **Content → Languages** settings.
 
 ## For developers
 

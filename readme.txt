@@ -38,6 +38,7 @@ By design, so you can edit all versions. Turn on "Apply in editor" in the widget
 
 = Some content flashes in the wrong language when the page loads =
 If you use an optimisation plugin that delays JavaScript (e.g. WP Rocket "Delay JavaScript execution"), exclude "lsfe" from delaying.
+Also make sure at least one switch is in the header. The language is applied where the widget sits, so a switch placed only in the footer, a popup or an off-canvas menu runs too late to prevent the flash.
 
 = Can I add a third language? =
 Yes. Add an item in Content > Languages with its own code and content class.

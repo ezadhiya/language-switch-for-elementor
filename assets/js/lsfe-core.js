@@ -36,13 +36,26 @@ window.lsfeCore = window.lsfeCore || (function () {
     if (cfg.param) {
       var q = null;
       try { q = new URLSearchParams(window.location.search).get(cfg.param); } catch (e) {}
-      if (q && list.indexOf(q) > -1) return q;
+      if (q && list.indexOf(q) > -1) {
+        if (cfg.remember) storage(q); // keep a ?lang= choice on the next page
+        return q;
+      }
     }
     if (cfg.remember) {
       var s = storage();
       if (s && list.indexOf(s) > -1) return s;
     }
     return list.indexOf(cfg.def) > -1 ? cfg.def : list[0];
+  }
+
+  // Keep every switch on the page in sync (e.g. desktop header + mobile menu)
+  function sync() {
+    var btns = d.querySelectorAll('.lsfe [data-lsfe-code]');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-lsfe-code') === core.current;
+      btns[i].classList.toggle('is-active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
   }
 
   function apply(cfg, code) {
@@ -69,6 +82,7 @@ window.lsfeCore = window.lsfeCore || (function () {
     }
     d.documentElement.setAttribute('data-lsfe-lang', code);
     core.current = code;
+    sync();
   }
 
   function boot(cfg) {
@@ -76,6 +90,6 @@ window.lsfeCore = window.lsfeCore || (function () {
     if (core.current === null || isEditor()) apply(cfg, core.current || pick(cfg));
   }
 
-  var core = { current: null, pick: pick, apply: apply, boot: boot, storage: storage, isEditor: isEditor };
+  var core = { current: null, pick: pick, apply: apply, boot: boot, sync: sync, storage: storage, isEditor: isEditor };
   return core;
 })();
