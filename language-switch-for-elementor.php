@@ -3,7 +3,7 @@
  * Plugin Name:       Language Switch for Elementor
  * Plugin URI:        https://github.com/ezadhiya/language-switch-for-elementor
  * Description:       An Elementor widget for switching page language (EN / 中文 / any other) by showing and hiding sections based on CSS classes. Remembers the visitor's choice, supports ?lang= links, and fires an lsfe:change event for integrations.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Author:            Ezadhiya
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LSFE_VERSION', '1.0.0' );
+define( 'LSFE_VERSION', '1.0.1' );
 define( 'LSFE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'LSFE_URL', plugin_dir_url( __FILE__ ) );
 define( 'LSFE_MIN_ELEMENTOR', '3.5.0' );

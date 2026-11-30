@@ -3,7 +3,7 @@ Contributors: ezadhiya
 Tags: elementor, language, bilingual, language switcher, multilingual
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -54,6 +54,13 @@ The active language is also available as <html data-lsfe-lang="zh"> and window.l
 The saved choice is stored in localStorage under the key "lsfe_lang".
 
 == Changelog ==
+
+= 1.0.1 =
+* Fix: a language opened with ?lang= is now remembered on the next page.
+* Fix: switching language on a ?lang= link now updates the link, so a reload keeps the new choice.
+* Fix: the active button is correct right away on page load.
+* Fix: click handler was attached twice.
+* Docs: place at least one switch in the header to avoid a flash on load.
 
 = 1.0.0 =
 * Initial release.
