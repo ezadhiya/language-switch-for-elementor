@@ -1,0 +1,14 @@
+/* Language Switch for Elementor — default look (everything can be changed in the Elementor Style tab) */
+.lsfe{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:#E5EFFA;vertical-align:middle}
+.lsfe .lsfe-btn{
+  -webkit-appearance:none;appearance:none;margin:0;border:0;box-shadow:none;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:36px;min-width:56px;padding:0 14px;border-radius:999px;
+  background:transparent;color:#071A3D;
+  font-family:inherit;font-size:14px;font-weight:600;line-height:1;letter-spacing:normal;text-transform:none;text-decoration:none;white-space:nowrap;
+  transition:background-color .2s ease,color .2s ease
+}
+.lsfe .lsfe-btn:hover,.lsfe .lsfe-btn:focus{background:rgba(7,26,61,.08);color:#071A3D;border:0}
+.lsfe .lsfe-btn.is-active,.lsfe .lsfe-btn.is-active:hover,.lsfe .lsfe-btn.is-active:focus{background:#071A3D;color:#FFFFFF}
+.lsfe .lsfe-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.lsfe .lsfe-btn{transition:none}}
